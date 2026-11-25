@@ -41,6 +41,7 @@ rules:
       - /healthz/*
     verbs:
       - get
+{{- if include "container.security.isOpenshift" . }}
   - apiGroups:
       - security.openshift.io
     verbs:
@@ -49,5 +50,6 @@ rules:
       - securitycontextconstraints
     resourceNames:
       - {{ template "container.security.name" . }}-scout
+{{- end }}
 {{- end }}
 {{- end }}
