@@ -1492,6 +1492,9 @@ secretScanner:
   - /sys/*
   - /var/run/secrets/*
   - /run/secrets/*
+  - /usr/share/man
+  - /usr/share/doc
+  - /usr/share/info
   scanWorkerCount: 5
 
 scanner:
