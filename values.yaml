@@ -204,6 +204,12 @@ visionOne:
     ##
     secretScanActiveDeadlineSeconds: 3600
 
+    ## cryptographyScanActiveDeadlineSeconds is the maximum duration a cryptography (CBOM) scan job can run before timing out.
+    ##
+    ## Default value: 1800
+    ##
+    cryptographyScanActiveDeadlineSeconds: 1800
+
     ## logLevel sets the log verbosity level. Supported values are debug, info, and error
     ##
     ## Default value: info
@@ -341,6 +347,19 @@ visionOne:
     ##
     ## Default value: 300
     scanTimeoutSeconds: 300
+
+  ## cryptographyScanning is a section that controls the cryptography (CBOM) scanning feature (preview).
+  ## Each image is scanned once for certificates, keys, OpenSSL configuration and secrets, and the
+  ## Cryptography Bill of Materials and its FIPS / post-quantum findings are uploaded to Vision One.
+  ## Not supported in Vision One Sovereign Private Cloud (SPC) mode.
+  cryptographyScanning:
+    enabled: false
+
+    ## excludedPaths are additional paths to skip, for example /opt/cache or /usr/share/doc/*.
+    ## /proc, /sys, /dev and the Kubernetes secret mounts are always skipped.
+    ##
+    ## Default value: []
+    excludedPaths: []
 
   ## fileIntegrityMonitoring is a section that controls the file integrity monitoring feature
   fileIntegrityMonitoring:
@@ -1506,6 +1525,11 @@ secretScanner:
   - /usr/share/doc/*
   - /usr/share/info/*
   scanWorkerCount: 5
+
+cryptographyScanner:
+  ## defaultExcludedPaths are paths every cryptography scan skips, in addition to the paths
+  ## cryptography-job always skips (/proc, /sys, /dev, /var/run/secrets, /run/secrets).
+  defaultExcludedPaths: []
 
 scanner:
   imageAnnotations:

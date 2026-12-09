@@ -1,4 +1,4 @@
-{{- if and (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled) (eq true .Values.visionOne.secretScanning.enabled)) (eq (include "container.security.skipStandardComponents" .) "false") }}
+{{- if and (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled) (eq true .Values.visionOne.secretScanning.enabled) (eq true .Values.visionOne.cryptographyScanning.enabled)) (eq (include "container.security.skipStandardComponents" .) "false") }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -111,8 +111,18 @@ spec:
         - --secret-max-file-size={{ .Values.visionOne.secretScanning.maxFileSize | int }}
         - --secret-scan-job-active-deadline={{ printf "%ds" (int .Values.visionOne.scanManager.secretScanActiveDeadlineSeconds) }}
         {{- end }}
+        {{- with .Values.visionOne.cryptographyScanning }}
+        {{- if .enabled }}
+        - --enable-cryptography-scanning
+        {{- $cryptographyExcludedPaths := concat (default (list) $.Values.cryptographyScanner.defaultExcludedPaths) (default (list) .excludedPaths) }}
+        {{- if $cryptographyExcludedPaths }}
+        - {{ printf "--cryptography-default-exclude-paths=%s" ($cryptographyExcludedPaths | join ",") | quote }}
+        {{- end }}
+        - --cryptography-scan-job-active-deadline={{ printf "%ds" (int $.Values.visionOne.scanManager.cryptographyScanActiveDeadlineSeconds) }}
+        {{- end }}{{/* if .enabled */}}
+        {{- end }}{{/* with cryptographyScanning */}}
         - --policyOperator-service-url={{ (include "policyOperator.svc.url" .) }}
-        {{- if and (include "container.security.isOpenshift" .) (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled)) }}
+        {{- if and (include "container.security.isOpenshift" .) (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled) (eq true .Values.visionOne.cryptographyScanning.enabled)) }}
         - --openshift-service-account-name={{ include "scanJob.serviceAccountName" . }}
         {{- $labels := include "scanner.labels" $ }}
         - --openshift-service-account-labels={{ $labels | replace "\n" "," | replace " " "" }}
@@ -400,7 +410,7 @@ spec:
           {{- if (include "container.security.isOpenshift" .) }}
           - --excluded-namespace-prefixes={{ include "namespaceExclusionPrefixes" . }}
           {{- end }}
-          {{- if and (include "container.security.isOpenshift" .) (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled)) }}
+          {{- if and (include "container.security.isOpenshift" .) (or (eq true .Values.visionOne.vulnerabilityScanning.enabled) (eq true .Values.visionOne.malwareScanning.enabled) (eq true .Values.visionOne.cryptographyScanning.enabled)) }}
           {{- $labels := include "scanner.labels" $ }}
           - --openshift-service-account-labels={{ $labels | replace "\n" "," | replace " " "" }}
           {{- end }}
