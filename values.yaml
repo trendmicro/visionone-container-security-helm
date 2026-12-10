@@ -1042,6 +1042,11 @@ tlsConfig:
   - TLS_CHACHA20_POLY1305_SHA256
 
 resources:
+  ## defaults is used for any component whose own resources key is null or unset.
+  ## If you set resources.scanner to null for LimitRange-governed namespaces (see README),
+  ## keep this set to {} — a null scanner renders resources.defaults, so any values set
+  ## here would be declared on the scan-job containers, and their resources would no
+  ## longer come from the namespace LimitRange.
   defaults: {}
 
   admissionController:
@@ -1086,6 +1091,11 @@ resources:
     limits:
       cpu: '1'
       memory: 1Gi
+  ## scanner sets the resources of scan-job pods (vulnerability, secret and malware scans share one template).
+  ## Set requests and limits to null to remove the resource declarations from scan-job pods, so each
+  ## namespace's LimitRange supplies them at admission. Use exactly `null`: empty strings fail API validation.
+  ## Compliance scan jobs use resources.complianceScanner and are not affected.
+  ## See the README section "Running scan jobs in namespaces governed by a LimitRange" for requirements and caveats.
   scanner:
     requests:
       cpu: 50m

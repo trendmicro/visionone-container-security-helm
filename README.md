@@ -593,6 +593,29 @@ Ephemeral scan-job pods (vulnerability, secret, malware) are not covered by `pri
 
 See [Configure pod priority](docs/pod-priority.md) for the full configuration reference, trade-offs, and migration notes.
 
+### Running scan jobs in namespaces governed by a LimitRange
+
+When namespaces have different LimitRanges, no single `resources.scanner` value may be admissible in all of them. In this case, set both `resources.scanner.requests` and `resources.scanner.limits` to `null` in `overrides.yaml`:
+
+```yaml
+resources:
+  scanner:
+    requests: null
+    limits: null
+```
+
+Scan-job pods then have no resource declarations, and Kubernetes applies each namespace's LimitRange at admission. This applies to the vulnerability, secret and malware scan jobs, which share one template. Compliance scan jobs use `resources.complianceScanner` and are not affected. Setting `visionOne.scanManager.activeDeadlineSeconds: 600` is recommended with this configuration.
+
+Before using this configuration, check the following in each scanned namespace:
+
+* **LimitRange `default` must be memory-only.** A CPU `default` (including the value Kubernetes back-fills from a CPU `max` when the LimitRange is created) injects a CPU limit onto scan containers. The chart intentionally omits CPU limits on scan containers to avoid throttling. A CPU value under `defaultRequest` is safe because it only sets requests.
+* **Each scanned namespace needs a LimitRange with `type: Container`.** Kubernetes back-fills `default` and `defaultRequest` from `min` and `max`, so any Container-type LimitRange provides injection. Without any LimitRange, scan pods run as BestEffort and are the first to be evicted under memory pressure.
+* **Two configurations reject scan pods.** A compute ResourceQuota in a namespace with no LimitRange, and a Pod-type LimitRange that sets only `max`, both cause scan pods to be rejected.
+* **Use exactly `null`.** An empty string fails API validation, and an empty map (`{}`) is not equivalent to `null`.
+* **Leave `resources.defaults` set to `{}`.** A null `resources.scanner` falls back to `resources.defaults`; if it declares resources, those are rendered onto the scan-job containers and the namespace LimitRange never supplies them. (In the stock chart `resources.defaults` is already set to `{}`.)
+
+This configuration is supported from chart 3.5.x. Its behavior is verified, but it is not covered by a formal contract, so review it when upgrading if the scan-job template changes.
+
 
 ### Configuring logging for the Container Security components
 
