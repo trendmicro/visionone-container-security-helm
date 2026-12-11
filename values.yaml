@@ -1576,7 +1576,7 @@ images:
 
     ## Default tag for images to pull. This can be overridden for each image
     ## by specifying the tag attribute at the image level.
-    tag: 3.5.8
+    tag: 3.5.9
 
     ## Default pull policy for images. This can be overridden for each image
     ## by specifying the pullPolicy attribute at the image level.
@@ -1591,65 +1591,65 @@ images:
     # imagePullSecret:
   admissionController:
     repository: admission-controller
-    digest: sha256:bdc130527c55b5f52e0a698c7aec409b5e5076d50c5114464e271d7ac169f099
+    digest: sha256:5438322055696f7aa1ad3852763317cff6ebfa05826159f9158c1d44b68999a2
 
   oversight:
     repository: oversight-controller
-    digest: sha256:d7b851e3237d2c98ca88bedcd25e637f38210e98425b6520b5b84a39245f6594
+    digest: sha256:702ba12d162f26393343d5a4e03994d2dfb545a93fa477d6642b7af4a20bf336
 
   falco:
     repository: falco
-    digest: sha256:a76ea1a82b4470e38a44b848c17d3542f9bcaf34e08c56cbc3a0963bd22c5a8b
+    digest: sha256:da78ca56ba066a4ab81dc7e284449150b460a3e016fa5c5fc855ca73d0608d9c
 
   scout:
     repository: scout
-    digest: sha256:0ba8ed2689d1f9dc18e54d0c7987e82cef14bf7e428f3b0d341d18f4dec2d8a8
+    digest: sha256:0f3cf36ff6f7ba001cd3b510b16389bf3f8cc3e72a87e9a4d73f3057332bf179
 
   scanManager:
     repository: scan-manager
-    digest: sha256:637d87a006c9b88fb48449863a4450da076006714dd61d9ebf828a3fc97360bc
+    digest: sha256:7b6fe8a70e6f7cbb8b11aa6496fc1fe51d1724a4457f32d3b8ca1f8693803df4
 
   scanJob:
     repository: scan-job
-    digest: sha256:b93bb41ea707910718e75020a105e02514283ad684f4782385aff44e62109394
-    fipsdigest: sha256:f743386f69298a8fc5829dc7de91fbc8395fac99a4528b85920ea2f54b54b888
+    digest: sha256:0a01c26011720cb9bdf23c773ddceff4b5588ea3e50cce32120e9143a606a987
+    fipsdigest: sha256:bec745f241b7674cf6dc6059419d8c8be701609d08bfc31230a5ff39483ca473
 
   complianceScanJob:
     repository: compliance-scan-job
-    digest: sha256:f2968cf02c564288de0f50b2f5ad9d9b3ed559af731ea5f71e97ad48d48ca531
+    digest: sha256:295557e13143d5ea0f2216156a649d3a601c4576fbacffeed88bda203dc5ca7a
 
   workloadOperator:
     repository: workload-operator
-    digest: sha256:13cbbfd1d14a880efa7799c5f651303e5c847590c3b7d57827ef3f2ec7746dab
+    digest: sha256:91806dc87e8d33a4acf12ca88e75c8da6d891919f9247763f1a45552fecfbb1b
 
   fargateInjector:
     repository: fargate-tool
-    digest: sha256:dd23b1ea829146dfd2ed86729fefe64e9f722ff0e57a1d0b4752796d61440fdd
+    digest: sha256:11fb40cb1acb99a99e3a9c2404cea17ff580b8d710711d550732c075c7342e71
 
   pdig:
     repository: pdig
-    digest: sha256:a4ee5848c89dbe435a4abe3f3905ccdcccbc84f905f0ba2978932beef092da6d
-    fipsdigest: sha256:08a766a5d21600f512d26fd69b389cacb9e7d8b3849017feb17363d5b062532f
+    digest: sha256:3571d090cc2c077092602597fba36902310a3c04a6f20611dd82d342a4e4a098
+    fipsdigest: sha256:6224fcbf0532bf4ed308d1eb3095de0396bd6ec4d44d91b14cb2a46ac0e69fbf
 
   k8sMetaCollector:
     repository: k8s-metacollector
-    digest: sha256:46a190b212250c77cf9da88b9f5c09a27b74f08a62ab7e34ce4baf89093f5578
+    digest: sha256:4c286e10b2501db41497f7292ae0a708f23c5cd1b8938163404c56ec4fa94f61
 
   policyOperator:
     repository: policy-operator
-    digest: sha256:d30edb765e7debea0a97177b2e77452b3bb1b6db28b9b5a11fc072cb0260a113
+    digest: sha256:f8717bf5be697fda2a07c3a80f1c092aff40f7957d6e8e8eb7b0020731737aa6
 
   malwareScanner:
     repository: malware-scanner
-    digest: sha256:2b2ae29bb8645ea68ec039b0aad1c59058d9d4e83de226709b2ad11662eebfb1
+    digest: sha256:896ca0c091c28f2365a3c06aec4a7e1ab8e3eb2e3f05850e01ad63ad8fcd30c0
 
   auditLogCollector:
     repository: audit-log-collector
-    digest: sha256:28bb954451511ac38918020fca6a751ee284d5f335ddfab4e0186e1010b0845a
+    digest: sha256:efef5c7866f1ab86903f645f1b7d8655bfecd68e4a7c06d4e256ed461e166cd3
 
   apiServerModifier:
     repository: api-server-modifier
-    digest: sha256:70826881ffcf476527e285ac2ae8d6741c39030b2806f3c9a2935fdc8549dab1
+    digest: sha256:177690fa4f4e5f1825d82774c5233722673dd93b630d6abfbeac970633cad69c
 
 ##
 ## Service Gateway Configuration
