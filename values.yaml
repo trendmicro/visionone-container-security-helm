@@ -1576,7 +1576,7 @@ images:
 
     ## Default tag for images to pull. This can be overridden for each image
     ## by specifying the tag attribute at the image level.
-    tag: 3.5.9
+    tag: 3.6.0
 
     ## Default pull policy for images. This can be overridden for each image
     ## by specifying the pullPolicy attribute at the image level.
@@ -1591,53 +1591,53 @@ images:
     # imagePullSecret:
   admissionController:
     repository: admission-controller
-    digest: sha256:5438322055696f7aa1ad3852763317cff6ebfa05826159f9158c1d44b68999a2
+    digest: sha256:04783cd7fe017519acc2000dd13bc3901ecb8ba9637ad5fe57c9674eaaa94c19
 
   oversight:
     repository: oversight-controller
-    digest: sha256:702ba12d162f26393343d5a4e03994d2dfb545a93fa477d6642b7af4a20bf336
+    digest: sha256:ea84ce0603bd8b186dee7c1f3d01595f7baadaebc65aefb93f331152d13fe713
 
   falco:
     repository: falco
-    digest: sha256:da78ca56ba066a4ab81dc7e284449150b460a3e016fa5c5fc855ca73d0608d9c
+    digest: sha256:73f20d05218867ec2d50567eda4ec4f2b6fe339c715268d75d81cd85916b73ea
 
   scout:
     repository: scout
-    digest: sha256:0f3cf36ff6f7ba001cd3b510b16389bf3f8cc3e72a87e9a4d73f3057332bf179
+    digest: sha256:ee7fe9bcd6797534e5e7327066bee25393429c38655e25e3b046e35bfdf29f17
 
   scanManager:
     repository: scan-manager
-    digest: sha256:7b6fe8a70e6f7cbb8b11aa6496fc1fe51d1724a4457f32d3b8ca1f8693803df4
+    digest: sha256:5356b50cca895f8a67a835a8f934d1b39370ee8a72a1f7cb3f33ad0eaa38d733
 
   scanJob:
     repository: scan-job
-    digest: sha256:0a01c26011720cb9bdf23c773ddceff4b5588ea3e50cce32120e9143a606a987
-    fipsdigest: sha256:bec745f241b7674cf6dc6059419d8c8be701609d08bfc31230a5ff39483ca473
+    digest: sha256:cc37f2fbc2244586880ace2893ca767da25a44de592a07a943714293e1dcdc22
+    fipsdigest: sha256:7266ccfc0d2de191c598acb6b2eecd5e5810cfc015432fb9a01c2a3e9b7a991c
 
   complianceScanJob:
     repository: compliance-scan-job
-    digest: sha256:295557e13143d5ea0f2216156a649d3a601c4576fbacffeed88bda203dc5ca7a
+    digest: sha256:c7889d15e4764718cbebad3540fda648979a7fb27cfcbecd4ff03a710fba326d
 
   workloadOperator:
     repository: workload-operator
-    digest: sha256:91806dc87e8d33a4acf12ca88e75c8da6d891919f9247763f1a45552fecfbb1b
+    digest: sha256:2918169b967a53cf72bc758fa5b9223b9bf127adbc6709b3ec1173a69f53143e
 
   fargateInjector:
     repository: fargate-tool
-    digest: sha256:11fb40cb1acb99a99e3a9c2404cea17ff580b8d710711d550732c075c7342e71
+    digest: sha256:6b611ccb966208ef4544a2e6987dfe3102eb3560dcdea05a1d1b736ed3b0a94e
 
   pdig:
     repository: pdig
-    digest: sha256:3571d090cc2c077092602597fba36902310a3c04a6f20611dd82d342a4e4a098
-    fipsdigest: sha256:6224fcbf0532bf4ed308d1eb3095de0396bd6ec4d44d91b14cb2a46ac0e69fbf
+    digest: sha256:4ec3ca272f07be5b29941639d3b4ddf014c49af2430f72aed955a0eb08688053
+    fipsdigest: sha256:3cb0003d5763fc16fc039e08622a30d0073ae890f7537f952ffdbce128d87fb4
 
   k8sMetaCollector:
     repository: k8s-metacollector
-    digest: sha256:4c286e10b2501db41497f7292ae0a708f23c5cd1b8938163404c56ec4fa94f61
+    digest: sha256:9d50ac9bcdf16be853cade49b4d3c6f89085ed7c64e46dafc24da4b467ec81c8
 
   policyOperator:
     repository: policy-operator
-    digest: sha256:f8717bf5be697fda2a07c3a80f1c092aff40f7957d6e8e8eb7b0020731737aa6
+    digest: sha256:001a30047342077dada84035429f4ebf8a3c985f53172ac75917d3bb26d21e48
 
   malwareScanner:
     repository: malware-scanner
@@ -1645,11 +1645,11 @@ images:
 
   auditLogCollector:
     repository: audit-log-collector
-    digest: sha256:efef5c7866f1ab86903f645f1b7d8655bfecd68e4a7c06d4e256ed461e166cd3
+    digest: sha256:c9e72b8ad1effa72c653c444a747e3cf1a2c7c9bb28a629796a9b23cc8c0f860
 
   apiServerModifier:
     repository: api-server-modifier
-    digest: sha256:177690fa4f4e5f1825d82774c5233722673dd93b630d6abfbeac970633cad69c
+    digest: sha256:1a855c24e6aa90950581ddf4986837a37155476ad9e03b49778afcf9a4283073
 
 ##
 ## Service Gateway Configuration
